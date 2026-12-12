@@ -24,6 +24,30 @@
           "value": "对于正整数下标，只要存在使该和式为素数的指数，OEIS 条目所定义的最小这类指数便至少为二的该下标次幂。"
         }
       },
+      "review": {
+        "boundary_cases": "Exponent zero is admissible for every positive index and yields the outer power of two. The strict inequalities exclude index zero and the exponent equal to two raised to the index.",
+        "correspondence": {
+          "conclusion": "The sum must be nonprime for each admissible pair. Its first term is two raised to the exponent obtained by raising two to the index and adding one. One is subtracted from that first term before adding two raised to the second variable.",
+          "correspondence": "The English and Chinese statements preserve universal quantification, the two strict inequalities and the same sum. Lean expresses the whole assertion with two universally bound natural variables and negated natural primality.",
+          "definitions": "The sequence uses the least exponent giving a prime sum and records minus one when no exponent works. The conjecture uses the sum from that definition directly.",
+          "hypotheses": "The index is strictly positive and the exponent is strictly less than two raised to the index. Both variables range over the natural numbers, including zero as a possible exponent.",
+          "reviewer": "site-review-4gMN4vSYUER54-0MuAmE0c_v-5XnYw74bJLlCYbmAhE",
+          "scope": "The target reproduces the opening lower-bound conjecture. The sequence definition and the later comments give context for distinct questions about other exponents and differences.",
+          "source_statement": "The first paragraph of the comments in OEIS A369378 states the full conjecture of Thomas Ordowski for every positive natural index and every natural exponent below the prescribed bound."
+        },
+        "dependencies": "The target uses Mathlib natural arithmetic and natural primality. The cited Trureturing declaration has the same proposition and supplies a proof for the separate proof submission.",
+        "domains": "The index and exponent are natural numbers. The arithmetic and primality predicate both operate on natural numbers.",
+        "evidence": {
+          "audit_sha256": "4ac94ad91e8fa2b35c4c76af30ced6b0ec3e6f913ef9758451494b660071dbd4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f03113884dcb5dcb2fe78e59f9b9c1d34a6f6c58af5c3462a7ff63fca4227a5b"
+        },
+        "nonvacuity": "Index one and exponent zero satisfy the guards and give the value eight. Index one and exponent one give nine, so the permitted range includes positive exponents.",
+        "preparer": "site-publication-a891dc0e12e71c66eefe75422004be99811a592f",
+        "reviewer": "site-review-4gMN4vSYUER54-0MuAmE0c_v-5XnYw74bJLlCYbmAhE",
+        "source_sha256": "5985bd8fbb4f6d2181c7bf9bf5d9f8f6f0d71907b822119ce0de38f4edda9b51",
+        "target_digest": "89a971f5b62db5825130302b0c1d7bbdfe5805dd057d19c7348f1b342be92a10"
+      },
       "source": {
         "authors": [
           "Thomas Ordowski"
@@ -34,7 +58,7 @@
         "revision": "a891dc0e12e71c66eefe75422004be99811a592f",
         "sha256": "5985bd8fbb4f6d2181c7bf9bf5d9f8f6f0d71907b822119ce0de38f4edda9b51"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "89a971f5b62db5825130302b0c1d7bbdfe5805dd057d19c7348f1b342be92a10"
     }
   }
