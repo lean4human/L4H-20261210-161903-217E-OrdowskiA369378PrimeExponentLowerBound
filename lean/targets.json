@@ -16,12 +16,12 @@
         "en": {
           "statement": "For every pair of natural numbers $n$ and $k$ satisfying $n>0$ and $k<2^n$, the number $2^{2^n+1}-1+2^k$ is not prime.",
           "title": "Ordowski’s OEIS A369378 conjecture on a lower bound for exponents yielding primes",
-          "value": "When $n>0$ and a prime-producing exponent exists, the least such exponent $a(n)$ in OEIS A369378 satisfies $a(n)\\ge 2^n$."
+          "value": "For a positive index, whenever a prime-producing exponent exists, the least such exponent in the OEIS entry is at least two raised to that index."
         },
         "zh": {
           "statement": "对任意满足 $n>0$ 且 $k<2^n$ 的自然数 $n$ 和 $k$，数 $2^{2^n+1}-1+2^k$ 都不是素数。",
           "title": "Ordowski 关于 OEIS A369378 中素数出现的指数下界的猜想",
-          "value": "当 $n>0$ 且存在使和式为素数的指数时，OEIS A369378 中的最小这类指数 $a(n)$ 满足 $a(n)\\ge 2^n$。"
+          "value": "对于正整数下标，只要存在使该和式为素数的指数，OEIS 条目所定义的最小这类指数便至少为二的该下标次幂。"
         }
       },
       "source": {
@@ -31,8 +31,8 @@
         "locator": "OEIS A369378, revision 40 as recorded in Trureturing issue #18631, first paragraph of COMMENTS.",
         "path": "README.md",
         "prior_credit": "Thomas Ordowski states the conjecture in OEIS A369378. The cited Trureturing declaration proves the full nonprimality assertion for the stated range.",
-        "revision": "59c8a0f64526a1de6bc9238e942a5b16f45b7cbc",
-        "sha256": "37213a4853689847d605a464b87c4f240d12a54a32848c6e3f6b6c99811324dd"
+        "revision": "a891dc0e12e71c66eefe75422004be99811a592f",
+        "sha256": "5985bd8fbb4f6d2181c7bf9bf5d9f8f6f0d71907b822119ce0de38f4edda9b51"
       },
       "state": "preparing",
       "target_digest": "89a971f5b62db5825130302b0c1d7bbdfe5805dd057d19c7348f1b342be92a10"
