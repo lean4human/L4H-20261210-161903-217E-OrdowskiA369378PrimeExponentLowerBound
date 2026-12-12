@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural number type includes zero. The positivity guard excludes index zero, and exponent zero is retained whenever the index is positive.",
+      "clause": "natural-variables",
+      "conclusion": "Natural arithmetic on these variables produces a natural sum whose primality is denied for every pair satisfying both guards.",
+      "definitions": "Both binders use the Lean natural number type, agreeing with the natural indices and the nonnegative sequence exponents.",
+      "dependencies": "The domains use the standard Lean natural number type, with arithmetic and natural primality provided by Mathlib.",
+      "hypotheses": "The shared natural number domain is fixed by the binders. The following guards enforce positive index and the strict upper bound for the exponent.",
+      "nonvacuity": "Index one and exponent zero inhabit the two domains and satisfy both guards, so the statement has admissible instances.",
+      "quantifiers": "The two Lean binders range independently over all natural numbers before the guards restrict admissible pairs.",
+      "scope_and_credit": "The domains are those of Ordowski’s sequence and opening conjecture. Trureturing uses the same natural binders in its proved claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard on the index excludes zero. Exponent zero is allowed, and equality at the upper bound is excluded. The upstream example gives a prime at the bound for index one.",
+      "clause": "strict-guards",
+      "conclusion": "For each pair meeting these two guards, the consequent denies primality of the entire source sum.",
+      "definitions": "The upper bound is the ordinary natural power of two with exponent equal to the index, and both comparisons use natural strict order.",
+      "dependencies": "The guards rely on natural order and natural exponentiation. They can be stated independently of whether the sequence has a prime-producing exponent at the given index.",
+      "hypotheses": "The index must strictly exceed zero, and the second variable must lie strictly below the power of two at that index.",
+      "nonvacuity": "At index one the bound equals two, so both exponents zero and one meet the guard.",
+      "quantifiers": "The guards apply to each of the universally quantified pairs of a natural index and a natural exponent.",
+      "scope_and_credit": "Ordowski’s first comments paragraph supplies exactly these strict guards. The fixed Trureturing claim preserves them for its complete proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent zero makes the sum equal the outer power of two. The lower-bound conjecture leaves the exponent at the bound outside its range.",
+      "clause": "nonprimality",
+      "conclusion": "The negation applies to natural primality of the entire sum, in the same direction as the nonprimality stated in the source.",
+      "definitions": "First raise two to the index, then add one to form the exponent of the outer power. Subtract one from the outer power and add two raised to the second variable.",
+      "dependencies": "The outer power is at least one, so subtracting one in natural arithmetic agrees with ordinary integer subtraction. Mathlib provides natural primality.",
+      "hypotheses": "The result uses the positive index and strict exponent bound. The existence of an exponent giving a prime sum is unnecessary.",
+      "nonvacuity": "Index one and exponent zero satisfy both guards and yield the natural number eight as a concrete instance of the predicate.",
+      "quantifiers": "The nonprimality assertion is required for every natural pair satisfying both guards.",
+      "scope_and_credit": "The consequent completes the first comments paragraph of Ordowski’s entry. The cited Trureturing result supplies its complete proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f03113884dcb5dcb2fe78e59f9b9c1d34a6f6c58af5c3462a7ff63fca4227a5b",
+  "repository": "lean4human/L4H-20261210-161903-217E-OrdowskiA369378PrimeExponentLowerBound",
+  "reviewer_operation": "site-review-4gMN4vSYUER54-0MuAmE0c_v-5XnYw74bJLlCYbmAhE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived entry defines its sequence by the least exponent yielding a prime sum, with minus one marking nonexistence. Its first comments paragraph states the full conjecture about that sum for positive natural indices and all natural exponents strictly below two raised to the index. Across the frozen statement and assumptions, the matched clauses cover both variable domains, the universal quantifiers, both guards, the exact arithmetic expression and the negation of primality. The later existence and difference questions concern distinct assertions.",
+  "source_digest": "5985bd8fbb4f6d2181c7bf9bf5d9f8f6f0d71907b822119ce0de38f4edda9b51",
+  "target_id": "proposition"
+}

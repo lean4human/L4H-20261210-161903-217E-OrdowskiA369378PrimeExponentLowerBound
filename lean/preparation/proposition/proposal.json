@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Both $n$ and $k$ range over $\\mathbb{N}=\\{0,1,2,\\ldots\\}$",
+      "id": "natural-variables",
+      "lean_fragment": "∀ n k : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $n>0$ and $k<2^n$.",
+      "id": "strict-guards",
+      "lean_fragment": "0 < n → k < 2 ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of natural numbers $n$ and $k$ satisfying $n>0$ and $k<2^n$, the number $2^{2^n+1}-1+2^k$ is not prime.",
+      "id": "nonprimality",
+      "lean_fragment": "∀ n k : ℕ, 0 < n → k < 2 ^ n → ¬ (2 ^ (2 ^ n + 1) - 1 + 2 ^ k).Prime",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a891dc0e12e71c66eefe75422004be99811a592f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement makes both natural number domains and both strict inequalities explicit. It expresses nonprimality of the sum for every pair in the stated range.",
+      "credit": "Thomas Ordowski proposed the conjecture in the first paragraph of the comments for OEIS entry A369378. Trureturing supplied the cited Lean proof of the full conjecture.",
+      "motivation": "Ordowski’s sequence records the least exponent for which adding that power of two to the Mersenne number at the given index yields a prime. At a positive index, the conjecture gives a lower bound for this least exponent whenever it exists.",
+      "statement": "For every pair of natural numbers $n$ and $k$ satisfying $n>0$ and $k<2^n$, the number $2^{2^n+1}-1+2^k$ is not prime.",
+      "title": "Ordowski’s OEIS A369378 conjecture on a lower bound for exponents yielding primes"
+    },
+    "zh": {
+      "contribution": "Lean 明确规定下标和指数均为自然数，要求下标为正且指数严格小于二的该下标次幂，并断言范围内每对变量所得的和式均非素数。",
+      "credit": "Thomas Ordowski 在 OEIS 条目 A369378 的评论第一段提出这个猜想。Trureturing 给出了所引的完整 Lean 证明。",
+      "motivation": "Ordowski 的数列记录给定下标对应的梅森数加上二的某次幂后得到素数所需的最小指数。对每个正整数下标，只要这样的指数存在，原猜想就给出其下界。",
+      "statement": "对任意满足 $n>0$ 且 $k<2^n$ 的自然数 $n$ 和 $k$，数 $2^{2^n+1}-1+2^k$ 都不是素数。",
+      "title": "Ordowski 关于 OEIS A369378 中素数出现的指数下界的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161903-217E-OrdowskiA369378PrimeExponentLowerBound",
+  "review_scope": {
+    "boundary_cases": "Exponent zero is admissible for every positive index and yields the outer power of two. The strict inequalities exclude index zero and the exponent equal to two raised to the index.",
+    "correspondence": {
+      "conclusion": "The sum must be nonprime for each admissible pair. Its first term is two raised to the exponent obtained by raising two to the index and adding one. One is subtracted from that first term before adding two raised to the second variable.",
+      "correspondence": "The English and Chinese statements preserve universal quantification, the two strict inequalities and the same sum. Lean expresses the whole assertion with two universally bound natural variables and negated natural primality.",
+      "definitions": "The sequence uses the least exponent giving a prime sum and records minus one when no exponent works. The conjecture uses the sum from that definition directly.",
+      "hypotheses": "The index is strictly positive and the exponent is strictly less than two raised to the index. Both variables range over the natural numbers, including zero as a possible exponent.",
+      "reviewer": "site-review-4gMN4vSYUER54-0MuAmE0c_v-5XnYw74bJLlCYbmAhE",
+      "scope": "The target reproduces the opening lower-bound conjecture. The sequence definition and the later comments give context for distinct questions about other exponents and differences.",
+      "source_statement": "The first paragraph of the comments in OEIS A369378 states the full conjecture of Thomas Ordowski for every positive natural index and every natural exponent below the prescribed bound."
+    },
+    "dependencies": "The target uses Mathlib natural arithmetic and natural primality. The cited Trureturing declaration has the same proposition and supplies a proof for the separate proof submission.",
+    "domains": "The index and exponent are natural numbers. The arithmetic and primality predicate both operate on natural numbers.",
+    "nonvacuity": "Index one and exponent zero satisfy the guards and give the value eight. Index one and exponent one give nine, so the permitted range includes positive exponents.",
+    "preparer": "site-publication-a891dc0e12e71c66eefe75422004be99811a592f",
+    "reviewer": "site-review-4gMN4vSYUER54-0MuAmE0c_v-5XnYw74bJLlCYbmAhE",
+    "source_sha256": "5985bd8fbb4f6d2181c7bf9bf5d9f8f6f0d71907b822119ce0de38f4edda9b51",
+    "target_digest": "89a971f5b62db5825130302b0c1d7bbdfe5805dd057d19c7348f1b342be92a10"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas Ordowski"
+    ],
+    "locator": "OEIS A369378, revision 40 as recorded in Trureturing issue #18631, first paragraph of COMMENTS.",
+    "path": "README.md",
+    "prior_credit": "Thomas Ordowski states the conjecture in OEIS A369378. The cited Trureturing declaration proves the full nonprimality assertion for the stated range.",
+    "revision": "a891dc0e12e71c66eefe75422004be99811a592f",
+    "sha256": "5985bd8fbb4f6d2181c7bf9bf5d9f8f6f0d71907b822119ce0de38f4edda9b51"
+  },
+  "source_digest": "5985bd8fbb4f6d2181c7bf9bf5d9f8f6f0d71907b822119ce0de38f4edda9b51",
+  "sources": {
+    "README.md": {
+      "sha256": "5985bd8fbb4f6d2181c7bf9bf5d9f8f6f0d71907b822119ce0de38f4edda9b51"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- OEIS A369378, COMMENTS, first paragraph.\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 0 < n → k < 2 ^ n → ¬ (2 ^ (2 ^ n + 1) - 1 + 2 ^ k).Prime\n",
+    "state": "preparing",
+    "target_digest": "89a971f5b62db5825130302b0c1d7bbdfe5805dd057d19c7348f1b342be92a10"
+  },
+  "target_id": "proposition"
+}
